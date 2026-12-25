@@ -1478,10 +1478,11 @@
             <label>Gửi lời chúc phúc đến Đỗ Đông & Phạm Khánh</label>
             <textarea class="form-textarea" id="rsvpMsg" rows="3" placeholder="Chúc hai bạn trăm năm hạnh phúc, bạc đầu giai lão..."></textarea>
           </div>
-          <button type="submit" class="btn-submit">
+          <button type="submit" class="btn-submit" id="rsvpSubmitBtn">
             <i class="fa-solid fa-paper-plane"></i>
             <span>Gửi Xác Nhận Tham Dự</span>
           </button>
+          <div id="rsvpStatus" style="display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-size:0.9rem;text-align:center;font-weight:600;"></div>
         </form>
       </div>
     </section>
@@ -1496,19 +1497,8 @@
         </div>
       </div>
       <div class="wishes-scroll" id="wishesBoard">
-        <div class="wish-card">
-          <div class="wish-author">
-            <span>Anh Tuấn & Chị Mai</span>
-            <span class="wish-date">Hôm qua</span>
-          </div>
-          <div class="wish-text">Chúc Đỗ Đông & Phạm Khánh trăm năm hạnh phúc! Bức tranh kết hôn cưng xỉu luôn ❤️</div>
-        </div>
-        <div class="wish-card">
-          <div class="wish-author">
-            <span>Hội Bạn Thân</span>
-            <span class="wish-date">2 ngày trước</span>
-          </div>
-          <div class="wish-text">Quỹ tiêu vặt của Đông nhớ nộp đủ cho Khánh nha! Chúc hai bạn một đời an yên, ngập tràn tiếng cười 🎉</div>
+        <div class="wish-card" style="text-align:center;color:var(--text-muted);font-style:italic;">
+          Hãy là người đầu tiên gửi lời chúc phúc đến Đỗ Đông & Phạm Khánh ❤️
         </div>
       </div>
     </section>
@@ -1626,26 +1616,98 @@
       document.getElementById('lightbox').classList.remove('active');
     }
 
-    /* 5. RSVP */
-    function handleRsvp(e){
+    /* 5. RSVP & SỔ LƯU BÚT KẾT NỐI GOOGLE SHEETS */
+    // Dán URL Web App từ Google Apps Script vào giữa 2 dấu nháy bên dưới:
+    const GOOGLE_SCRIPT_URL = '';
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[s]));
+    }
+
+    function renderWishCard(name, date, msg){
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.innerHTML = `<div class="wish-author"><span>${escapeHtml(name)}</span><span class="wish-date">${escapeHtml(date)}</span></div><div class="wish-text">${escapeHtml(msg)}</div>`;
+      return card;
+    }
+
+    async function loadWishes(){
+      if (!GOOGLE_SCRIPT_URL) return;
+      const board = document.getElementById('wishesBoard');
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const list = await res.json();
+        if (Array.isArray(list) && list.length > 0) {
+          board.innerHTML = '';
+          list.forEach(item => {
+            board.appendChild(renderWishCard(item.name, item.date, item.message));
+          });
+        }
+      } catch (err) {
+        // Giữ nguyên trạng thái hiện tại nếu không tải được
+      }
+    }
+    loadWishes();
+
+    function showRsvpStatus(text, isSuccess){
+      const box = document.getElementById('rsvpStatus');
+      box.style.display = 'block';
+      box.style.background = isSuccess ? '#edf7ed' : '#fdecea';
+      box.style.color = isSuccess ? '#1e5e26' : '#8b1822';
+      box.style.border = isSuccess ? '1px solid #a7d7ab' : '1px solid #f5c2c7';
+      box.textContent = text;
+    }
+
+    async function handleRsvp(e){
       e.preventDefault();
       const name = document.getElementById('rsvpName').value.trim();
       const att = document.querySelector('input[name="att"]:checked').value;
+      const count = document.getElementById('rsvpCount').value;
       const msg = document.getElementById('rsvpMsg').value.trim();
-      if (!name) { alert('Vui lòng nhập họ tên của Quý khách!'); return; }
+      const btn = document.getElementById('rsvpSubmitBtn');
+
+      if (!name) {
+        showRsvpStatus('Vui lòng nhập họ tên của Quý khách!', false);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang gửi xác nhận...</span>';
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name, attendance: att, count, message: msg })
+          });
+        } catch (err) {
+          showRsvpStatus('Không gửi được lúc này, Quý khách vui lòng thử lại sau!', false);
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Gửi Xác Nhận Tham Dự</span>';
+          return;
+        }
+      }
+
       if (msg) {
         const board = document.getElementById('wishesBoard');
-        const card = document.createElement('div');
-        card.className = 'wish-card';
-        card.innerHTML = `<div class="wish-author"><span>${name}</span><span class="wish-date">Vừa xong</span></div><div class="wish-text">${msg}</div>`;
-        board.prepend(card);
+        if (board.children.length === 1 && board.firstElementChild.textContent.includes('Hãy là người đầu tiên')) {
+          board.innerHTML = '';
+        }
+        board.prepend(renderWishCard(name, 'Vừa xong', msg));
       }
-      if (att === 'yes') {
-        alert(`Trân trọng cảm ơn ${name}! Gia đình Đỗ Đông & Phạm Khánh rất vinh hạnh được đón tiếp Quý khách trong ngày Lễ Vu Quy!`);
-      } else {
-        alert(`Cảm ơn ${name} đã gửi lời chúc phúc! Tình cảm của Quý khách là món quà vô giá đối với hai con.`);
-      }
+
+      const reply = att === 'yes'
+        ? `Trân trọng cảm ơn ${name}! Gia đình Đỗ Đông & Phạm Khánh rất vinh hạnh được đón tiếp Quý khách!`
+        : `Cảm ơn ${name} đã gửi lời chúc phúc! Tình cảm của Quý khách là món quà vô giá đối với hai con.`;
+      showRsvpStatus(reply, true);
+
       document.getElementById('rsvpMsg').value = '';
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Gửi Xác Nhận Tham Dự</span>';
     }
 
     /* 6. CÁNH HOA ĐÀO / MAI VÀNG RƠI NHẸ */
