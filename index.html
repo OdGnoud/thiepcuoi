@@ -1,48 +1,47 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Thiệp Báo Hỷ • Lễ Vu Quy Đỗ Đông & Phạm Khánh</title>
+  <title>結婚披露宴のご招待 • ド・ドン &amp; ファム・カイン</title>
 
   <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Thiệp Báo Hỷ • Lễ Vu Quy: Đỗ Đông & Phạm Khánh">
-  <meta property="og:description" content="Trân trọng kính mời Quý khách đến chung vui Lễ Vu Quy của Đỗ Đông & Phạm Khánh tại Quảng Bình ngày 20/12/2026.">
+  <meta property="og:title" content="結婚披露宴のご招待 • ド・ドン &amp; ファム・カイン">
+  <meta property="og:description" content="2026年12月20日 ベトナム・クアンビン省にて執り行います結婚披露宴へ、心よりご招待申し上げます。">
   <meta property="og:image" content="images/cover_art.jpg">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts: Hỗ trợ 100% tiếng Việt chuẩn dấu -->
+  <!-- Google Fonts: 日本語明朝体・ゴシック体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     /* ============================================================
-       BẢNG MÀU TRUYỀN THỐNG VIỆT NAM: ĐỎ SON - VÀNG KIM - GIẤY NGÀ
+       伝統的な紅白・金箔カラーパレット
        ============================================================ */
     :root {
-      --crimson:       #8b1822;    /* Đỏ son chủ đạo */
-      --crimson-deep:  #5a0c14;    /* Đỏ đô thẫm */
-      --crimson-soft:  #f9ecee;    /* Đỏ phấn nhạt nền thẻ */
-      --gold:          #c29238;    /* Vàng kim cổ điển */
-      --gold-bright:   #e3be68;    /* Vàng sáng */
-      --gold-deep:     #966b1e;    /* Vàng đồng đậm */
+      --crimson:       #8b1822;
+      --crimson-deep:  #5a0c14;
+      --crimson-soft:  #f9ecee;
+      --gold:          #c29238;
+      --gold-bright:   #e3be68;
+      --gold-deep:     #966b1e;
       --gold-grad:     linear-gradient(135deg, #e5c46b 0%, #c29238 50%, #9b6f1f 100%);
-      --paper:         #fbf6ee;    /* Nền giấy ngà ấm */
-      --paper-card:    #fffdf9;    /* Nền thẻ trắng kem */
-      --paper-alt:     #f5ecde;    /* Nền dải xen kẽ */
-      --text:          #2c1816;    /* Nâu đen trang nhã */
-      --text-muted:    #755c57;    /* Nâu trầm */
+      --paper:         #fbf6ee;
+      --paper-card:    #fffdf9;
+      --paper-alt:     #f5ecde;
+      --text:          #2c1816;
+      --text-muted:    #755c57;
       --border-gold:   rgba(194, 146, 56, 0.42);
       --shadow-card:   0 10px 30px rgba(90, 12, 20, 0.08);
 
-      --font-script:   'Dancing Script', cursive;
-      --font-display:  'Playfair Display', serif;
-      --font-serif:    'Cormorant Garamond', serif;
-      --font-body:     'Quicksand', sans-serif;
+      --font-display:  'Shippori Mincho', 'Noto Serif JP', serif;
+      --font-serif:    'Noto Serif JP', 'Cormorant Garamond', serif;
+      --font-body:     'Zen Kaku Gothic New', 'Noto Serif JP', sans-serif;
     }
 
     *, *::before, *::after {
@@ -58,7 +57,7 @@
       background: radial-gradient(circle at top, #3b0a10 0%, #1d0407 100%);
       color: var(--text);
       font-family: var(--font-body);
-      line-height: 1.65;
+      line-height: 1.7;
       overflow-x: hidden;
       min-height: 100vh;
     }
@@ -81,7 +80,6 @@
       border-right: 1px solid rgba(194, 146, 56, 0.25);
     }
 
-    /* Canvas cánh mai / hoa đào rơi nhẹ */
     #petalCanvas {
       position: fixed;
       inset: 0;
@@ -92,7 +90,7 @@
     }
 
     /* ============================================================
-       1. MÀN HÌNH MỞ THIỆP 2 CÁNH ĐỎ SON — SONG HỶ (囍) TRUYỀN THỐNG
+       1. 両開き御祝儀扉アニメーション（囍）
        ============================================================ */
     .envelope-overlay {
       position: fixed;
@@ -146,7 +144,6 @@
       box-shadow: inset 12px 0 30px rgba(0, 0, 0, 0.28);
     }
 
-    /* Khung chỉ vàng kép trên mỗi cánh cửa */
     .gate-door::before {
       content: '';
       position: absolute;
@@ -175,7 +172,6 @@
       transform: rotateY(108deg);
     }
 
-    /* Nội dung chính giữa trên 2 cánh cửa */
     .gate-centerpiece {
       position: absolute;
       inset: 0;
@@ -196,30 +192,29 @@
 
     .gate-kicker {
       font-family: var(--font-display);
-      font-size: 0.78rem;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
+      font-size: 0.88rem;
+      letter-spacing: 4px;
       color: var(--gold-bright);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .gate-ceremony {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       color: #fff6e6;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
     }
     .gate-couple {
-      font-family: var(--font-script);
-      font-size: 2.8rem;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
       font-weight: 700;
       color: var(--gold-bright);
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
-      line-height: 1.15;
-      margin-bottom: 24px;
+      line-height: 1.35;
+      margin-bottom: 26px;
+      letter-spacing: 1.5px;
     }
 
-    /* Con dấu Song Hỷ tròn xoay hào quang */
     .wax-seal-wrap {
       position: relative;
       width: 112px;
@@ -227,7 +222,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .wax-halo {
       position: absolute;
@@ -267,37 +262,32 @@
       transform: scale(1.12);
     }
 
-    /* Bảng tên khách mời trên thiệp */
     .gate-guest-plaque {
       background: linear-gradient(180deg, rgba(255, 251, 243, 0.96), rgba(249, 238, 220, 0.96));
       border: 1.5px solid var(--gold);
       border-radius: 12px;
-      padding: 12px 24px;
+      padding: 14px 24px;
       min-width: 245px;
       max-width: 90%;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     .letter-guest-label {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      letter-spacing: 1px;
     }
     .letter-guest-name {
-      font-family: var(--font-script);
-      font-size: 2rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--crimson);
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-    @keyframes pulseTxt {
-      0%, 100% { opacity: 0.7; transform: scale(0.98); }
-      50%      { opacity: 1;   transform: scale(1.02); }
+      line-height: 1.35;
+      margin-top: 4px;
     }
 
     /* ============================================================
-       2. THANH TOP: NHẠC NỀN
+       2. トップバー（BGM）
        ============================================================ */
     .top-bar {
       position: sticky;
@@ -314,9 +304,9 @@
     .top-monogram {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--crimson);
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -348,14 +338,13 @@
     @keyframes spinDisc { 100% { transform: rotate(360deg); } }
     .music-title-text {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--crimson);
     }
 
     /* ============================================================
-       3. HERO SECTION — THIỆP HỒNG TRUYỀN THỐNG TRANG TRỌNG
+       3. HERO SECTION
        ============================================================ */
     .hero-section {
       padding: 22px 16px 38px;
@@ -363,7 +352,6 @@
       background: linear-gradient(180deg, #f8ece0 0%, var(--paper) 100%);
     }
 
-    /* Khung chỉ vàng 2 lớp chuẩn thiệp truyền thống */
     .traditional-frame {
       border: 2px solid var(--gold);
       border-radius: 14px;
@@ -382,7 +370,6 @@
       pointer-events: none;
     }
 
-    /* Họa tiết góc khung cổ điển */
     .corner-svg {
       position: absolute;
       width: 34px;
@@ -396,7 +383,6 @@
     .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
     .corner-br { bottom: 10px; right: 10px; transform: scale(-1); }
 
-    /* Biểu tượng Song Hỷ trên đầu thiệp */
     .songhy-emblem {
       display: inline-flex;
       align-items: center;
@@ -417,23 +403,20 @@
 
     .hero-ceremony-tag {
       font-family: var(--font-display);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 3px;
-      text-transform: uppercase;
       color: var(--gold-deep);
       margin-bottom: 4px;
     }
     .hero-sub-ceremony {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--crimson);
       font-weight: 600;
       margin-bottom: 18px;
     }
 
-    /* Khung ảnh chính vòm cung đình */
     .hero-arch-frame {
       width: 245px;
       height: 325px;
@@ -464,55 +447,55 @@
       padding: 4px 18px;
       border-radius: 20px;
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
       white-space: nowrap;
       border: 1px solid var(--gold-bright);
     }
 
     .hero-couple-name {
-      font-family: var(--font-script);
-      font-size: 3.45rem;
+      font-family: var(--font-display);
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--crimson);
-      line-height: 1.15;
-      margin-bottom: 8px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
     }
     .hero-couple-name .ampersand {
       display: block;
-      font-family: var(--font-display);
+      font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.45rem;
       color: var(--gold-deep);
-      margin: -2px 0;
+      margin: 2px 0;
     }
 
     .hero-location {
-      font-family: var(--font-display);
+      font-family: var(--font-serif);
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--text);
       letter-spacing: 0.5px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .hero-date-band {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--crimson);
       border-top: 1.5px solid var(--gold);
       border-bottom: 1.5px solid var(--gold);
-      padding: 6px 22px;
+      padding: 6px 20px;
       background: rgba(194, 146, 56, 0.08);
     }
 
     /* ============================================================
-       4. THƯ MỜI KHÁCH VIP TRANG TRỌNG
+       4. 招待状メッセージカード
        ============================================================ */
     .vip-invite-card {
       margin: -18px 20px 30px;
@@ -530,33 +513,31 @@
       background: var(--crimson);
       color: #fff6e6;
       font-family: var(--font-display);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       letter-spacing: 1.5px;
-      text-transform: uppercase;
       font-weight: 600;
       padding: 5px 18px;
       border-radius: 20px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       border: 1px solid var(--gold-bright);
     }
     .vip-guest-name {
-      font-family: var(--font-script);
-      font-size: 2.35rem;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
       font-weight: 700;
       color: var(--crimson);
-      line-height: 1.2;
-      margin: 4px 0 10px;
+      line-height: 1.3;
+      margin: 4px 0 12px;
     }
     .vip-quote {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.08rem;
+      font-size: 0.96rem;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.8;
     }
 
     /* ============================================================
-       5. TIÊU ĐỀ SECTION CHUNG
+       5. セクション見出し
        ============================================================ */
     .sec-wrap {
       padding: 30px 20px;
@@ -573,18 +554,19 @@
       margin-bottom: 24px;
     }
     .sec-kicker {
-      font-family: var(--font-script);
-      font-size: 2.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
       color: var(--gold-deep);
-      line-height: 1.05;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
     .sec-title {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--crimson);
-      letter-spacing: 0.4px;
+      letter-spacing: 1px;
     }
     .sec-ornament {
       display: flex;
@@ -604,7 +586,7 @@
     }
 
     /* ============================================================
-       6. TÂN LANG & TÂN NƯƠNG (CÔ DÂU & CHÚ RỂ)
+       6. 新郎新婦のご紹介
        ============================================================ */
     .couple-list {
       display: flex;
@@ -644,28 +626,27 @@
     }
     .person-role {
       font-family: var(--font-display);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       letter-spacing: 1.5px;
-      text-transform: uppercase;
       font-weight: 700;
       color: var(--gold-deep);
     }
     .person-name {
-      font-family: var(--font-script);
-      font-size: 2.2rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--crimson);
-      line-height: 1.1;
-      margin: 3px 0 5px;
+      line-height: 1.25;
+      margin: 4px 0 6px;
     }
     .person-desc {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     /* ============================================================
-       7. TỜ LỊCH THÁNG 12/2026 & ĐẾM NGƯỢC
+       7. カレンダー & カウントダウン
        ============================================================ */
     .calendar-card {
       background: var(--paper-card);
@@ -678,11 +659,10 @@
     }
     .cal-month-title {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--crimson);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+      letter-spacing: 2px;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px dashed var(--border-gold);
@@ -698,7 +678,7 @@
       font-weight: 700;
       color: var(--gold-deep);
       padding-bottom: 4px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
     .cal-day {
       height: 34px;
@@ -719,7 +699,6 @@
       font-weight: 700;
       border: 2px solid var(--gold-bright);
       box-shadow: 0 3px 10px rgba(139, 24, 34, 0.35);
-      position: relative;
       animation: heartbeat 1.8s infinite;
     }
     @keyframes heartbeat {
@@ -737,11 +716,11 @@
       color: #fff6e6;
     }
     .cd-heading {
-      font-family: var(--font-script);
-      font-size: 2.05rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
       color: var(--gold-bright);
-      margin-bottom: 14px;
-      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
     }
     .cd-row {
       display: flex;
@@ -757,21 +736,20 @@
     }
     .cd-num {
       font-family: var(--font-display);
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: #fff;
       line-height: 1;
     }
     .cd-lbl {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--gold-bright);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     /* ============================================================
-       8. LỊCH TRÌNH NGHI LỄ VU QUY
+       8. 当日のスケジュール
        ============================================================ */
     .schedule-grid {
       display: grid;
@@ -803,22 +781,21 @@
     }
     .sch-time {
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--crimson);
       line-height: 1.1;
     }
     .sch-label {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.08rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 600;
       color: var(--text);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     /* ============================================================
-       9. THỜI GIAN & ĐỊA ĐIỂM
+       9. 日時・会場のご案内
        ============================================================ */
     .event-card {
       background: var(--paper-card);
@@ -836,7 +813,6 @@
       font-family: var(--font-display);
       font-size: 0.85rem;
       letter-spacing: 1.5px;
-      text-transform: uppercase;
       font-weight: 700;
       padding: 6px 22px;
       border-radius: 20px;
@@ -845,21 +821,20 @@
     }
     .event-time {
       font-family: var(--font-display);
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--crimson);
       margin-bottom: 6px;
     }
     .event-venue {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 4px;
     }
     .event-addr {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       margin-bottom: 20px;
     }
@@ -876,8 +851,7 @@
       padding: 10px 18px;
       border-radius: 25px;
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.98rem;
+      font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
       transition: all 0.2s;
@@ -896,7 +870,7 @@
     .btn-cal:hover { background: var(--paper-alt); }
 
     /* ============================================================
-       10. ALBUM ẢNH & LIGHTBOX
+       10. フォトギャラリー
        ============================================================ */
     .gallery-grid {
       display: grid;
@@ -969,7 +943,7 @@
     }
 
     /* ============================================================
-       11. RSVP & SỔ LƯU BÚT
+       11. RSVP & お祝いメッセージ
        ============================================================ */
     .rsvp-box {
       background: var(--paper-card);
@@ -985,11 +959,10 @@
     .form-group label {
       display: block;
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.02rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .form-input, .form-select, .form-textarea {
       width: 100%;
@@ -1015,8 +988,7 @@
       border-radius: 10px;
       padding: 10px 8px;
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s;
@@ -1040,8 +1012,8 @@
       padding: 13px;
       border-radius: 25px;
       font-family: var(--font-display);
-      font-size: 1rem;
-      letter-spacing: 0.8px;
+      font-size: 0.98rem;
+      letter-spacing: 1px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(139, 24, 34, 0.28);
@@ -1069,9 +1041,8 @@
     }
     .wish-author {
       font-family: var(--font-serif);
-      font-style: italic;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--crimson);
       display: flex;
       justify-content: space-between;
@@ -1085,11 +1056,11 @@
     .wish-text {
       font-size: 0.9rem;
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.65;
     }
 
     /* ============================================================
-       12. FOOTER & BOTTOM NAV
+       12. フッター & ナビゲーション
        ============================================================ */
     .footer-wrap {
       text-align: center;
@@ -1100,21 +1071,21 @@
     .footer-songhy {
       font-size: 2rem;
       color: var(--crimson);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .footer-title {
-      font-family: var(--font-script);
-      font-size: 3.2rem;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
       font-weight: 700;
       color: var(--crimson);
-      line-height: 1.1;
+      line-height: 1.3;
     }
     .footer-sub {
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      margin-top: 8px;
+      margin-top: 10px;
+      line-height: 1.75;
     }
 
     .bottom-nav {
@@ -1141,75 +1112,73 @@
       color: var(--text-muted);
       text-decoration: none;
       font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       font-weight: 700;
       transition: color 0.2s;
-      padding: 3px 8px;
+      padding: 3px 6px;
     }
-    .nav-link i { font-size: 1.08rem; }
+    .nav-link i { font-size: 1.05rem; }
     .nav-link:hover, .nav-link.active { color: var(--crimson); }
   </style>
 </head>
 <body>
 
-  <!-- Canvas cánh hoa đào/mai rơi nhẹ -->
+  <!-- 桜・金箔の花びらアニメーション -->
   <canvas id="petalCanvas"></canvas>
 
-  <!-- Nhạc cưới: Một Đời - 14 Casper (phát từ điệp khúc 64s) -->
+  <!-- BGM -->
   <audio id="bgm" loop preload="auto">
     <source src="music/mot-doi.mp3" type="audio/mpeg">
   </audio>
 
   <!-- ============================================================
-       1. MÀN HÌNH MỞ THIỆP 2 CÁNH ĐỎ SON — SONG HỶ (囍) TRUYỀN THỐNG
+       1. 両開き御祝儀扉（囍）
        ============================================================ -->
   <div class="envelope-overlay" id="envOverlay">
-    <div class="gate-stage" id="env3D" title="Chạm để mở thiệp">
+    <div class="gate-stage" id="env3D">
       <div class="gate-door left"></div>
       <div class="gate-door right"></div>
 
       <div class="gate-centerpiece">
-        <div class="gate-kicker">Trân Trọng Kính Báo Tin Vui</div>
-        <div class="gate-ceremony">Thiệp Báo Hỷ • Lễ Vu Quy</div>
-        <div class="gate-couple">Đỗ Đông &amp; Phạm Khánh</div>
+        <div class="gate-kicker">謹啓　御結婚御披露宴のご案内</div>
+        <div class="gate-ceremony">新婦ご実家での挙式・披露宴</div>
+        <div class="gate-couple">ド・ドン &amp; ファム・カイン</div>
 
         <div class="wax-seal-wrap">
           <div class="wax-halo"></div>
-          <div class="wax-seal" id="waxSeal" aria-label="Song Hỷ">囍</div>
+          <div class="wax-seal" id="waxSeal" aria-label="囍">囍</div>
         </div>
 
         <div class="gate-guest-plaque">
-          <div class="letter-guest-label">Trân trọng kính mời</div>
-          <div class="letter-guest-name" id="envGuestName">Quý Khách</div>
+          <div class="letter-guest-label">謹んでご案内申し上げます</div>
+          <div class="letter-guest-name" id="envGuestName">ご来賓の皆様</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ============================================================
-       VIEWPORT CHÍNH
+       メインビューポート
        ============================================================ -->
   <div class="app-viewport">
 
-    <!-- Top bar -->
+    <!-- トップバー -->
     <div class="top-bar">
       <div class="top-monogram">
         <span>囍</span>
-        <span>Đông & Khánh</span>
+        <span>ドン &amp; カイン</span>
       </div>
-      <div class="music-badge" id="musicBtn" title="Bật / Tắt Nhạc Cưới">
+      <div class="music-badge" id="musicBtn" title="BGM 再生 / 停止">
         <div class="music-disc" id="musicDisc">
           <i class="fa-solid fa-music"></i>
         </div>
-        <span class="music-title-text" id="musicTxt">Một Đời - 14 Casper</span>
+        <span class="music-title-text" id="musicTxt">BGM: Một Đời</span>
       </div>
     </div>
 
-    <!-- ---- HERO SECTION TRUYỀN THỐNG ---- -->
+    <!-- ---- HERO SECTION ---- -->
     <section class="hero-section">
       <div class="traditional-frame">
-        <!-- 4 Họa tiết góc cổ điển -->
         <svg class="corner-svg corner-tl" viewBox="0 0 40 40" fill="none">
           <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2"/>
           <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5"/>
@@ -1232,47 +1201,48 @@
         </svg>
 
         <div class="songhy-emblem">囍</div>
-        <div class="hero-ceremony-tag">Thiệp Báo Hỷ</div>
-        <div class="hero-sub-ceremony">Trân Trọng Kính Mời Dự Lễ Vu Quy</div>
+        <div class="hero-ceremony-tag">御結婚御招待状</div>
+        <div class="hero-sub-ceremony">挙式・披露宴のご案内</div>
 
         <div class="hero-arch-frame">
-          <img src="images/cover_art.jpg" alt="Đỗ Đông & Phạm Khánh">
-          <div class="arch-badge">Trăm Năm Hạnh Phúc</div>
+          <img src="images/cover_art.jpg" alt="ド・ドン &amp; ファム・カイン">
+          <div class="arch-badge">末永くお幸せに</div>
         </div>
 
         <h1 class="hero-couple-name">
-          Đỗ Đông
-          <span class="ampersand">&</span>
-          Phạm Khánh
+          ド・ドン
+          <span class="ampersand">&amp;</span>
+          ファム・カイン
         </h1>
 
         <div class="hero-location">
           <i class="fa-solid fa-location-dot" style="color:var(--crimson);margin-right:5px;"></i>
-          Tư Gia Nhà Gái • Quảng Bình
+          ベトナム・クアンビン省（新婦ご実家）
         </div>
 
         <div class="hero-date-band">
-          <span>CHỦ NHẬT</span>
-          <span style="color:var(--gold-deep)">•</span>
-          <span>20 . 12 . 2026</span>
+          <span>2026年 12月 20日（日）</span>
         </div>
       </div>
     </section>
 
-    <!-- ---- THƯ MỜI CÁ NHÂN HÓA ---- -->
+    <!-- ---- 招待メッセージカード ---- -->
     <div class="vip-invite-card">
-      <span class="vip-label">Kính Mời Quý Khách</span>
-      <div class="vip-guest-name" id="mainGuestName">Quý Khách</div>
+      <span class="vip-label">ご招待申し上げます</span>
+      <div class="vip-guest-name" id="mainGuestName">ご来賓の皆様</div>
       <p class="vip-quote">
-        “Sự hiện diện của Quý khách là niềm vinh hạnh lớn lao của gia đình chúng tôi, góp phần làm cho ngày vui trăm năm của hai con thêm phần trọn vẹn và ấm áp.”
+        謹啓　皆様におかれましては益々ご清栄のこととお慶び申し上げます。<br>
+        このたび私たち二人は結婚式を挙げることとなりました。<br>
+        つきましては日頃お世話になっております皆様をお招きし、ささやかながら小宴を催したく存じます。<br>
+        ご多用中とは存じますが、ぜひご臨席賜りますよう心よりお願い申し上げます。
       </p>
     </div>
 
-    <!-- ---- TÂN LANG & TÂN NƯƠNG ---- -->
+    <!-- ---- 新郎新婦のご紹介 ---- -->
     <section class="sec-wrap alt-bg" id="couple">
       <div class="sec-head">
-        <div class="sec-kicker">Lương Duyên Trời Định</div>
-        <h2 class="sec-title">Tân Lang & Tân Nương</h2>
+        <div class="sec-kicker">Bride &amp; Groom</div>
+        <h2 class="sec-title">新郎・新婦のご紹介</h2>
         <div class="sec-ornament">
           <span class="line"></span><span class="sym">囍</span><span class="line"></span>
         </div>
@@ -1281,59 +1251,59 @@
       <div class="couple-list">
         <div class="person-card">
           <div class="avatar-ring">
-            <img src="images/groom.jpg" alt="Chú Rể Đỗ Đông">
+            <img src="images/groom.jpg" alt="新郎 ド・ドン">
           </div>
           <div>
-            <div class="person-role">Tân Lang • Chú Rể</div>
-            <div class="person-name">Đỗ Đông</div>
+            <div class="person-role">新郎</div>
+            <div class="person-name">ド・ドン</div>
             <div class="person-desc">
-              Chàng trai ấm áp & hài hước<br>
-              Luôn mang lại nụ cười và hạnh phúc
+              温かくユーモアあふれる青年。<br>
+              いつも笑顔と幸せを届けてくれます。
             </div>
           </div>
         </div>
 
         <div class="person-card reverse">
           <div class="avatar-ring">
-            <img src="images/bride.jpg" alt="Cô Dâu Phạm Khánh">
+            <img src="images/bride.jpg" alt="新婦 ファム・カイン">
           </div>
           <div>
-            <div class="person-role">Tân Nương • Cô Dâu</div>
-            <div class="person-name">Phạm Khánh</div>
+            <div class="person-role">新婦</div>
+            <div class="person-name">ファム・カイン</div>
             <div class="person-desc">
-              Cô gái dịu dàng & đáng yêu<br>
-              Chủ nhân "Quỹ tiêu vặt của Đông"
+              優しくて可愛らしい女性。<br>
+              いつも隣で支えてくれる大切な存在です。
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ---- LỊCH THÁNG 12/2026 & ĐẾM NGƯỢC ---- -->
+    <!-- ---- カレンダー & カウントダウン ---- -->
     <section class="sec-wrap">
       <div class="sec-head">
-        <div class="sec-kicker">Ngày Lành Tháng Tốt</div>
-        <h2 class="sec-title">Tháng 12 Năm 2026</h2>
+        <div class="sec-kicker">Save The Date</div>
+        <h2 class="sec-title">2026年12月</h2>
         <div class="sec-ornament">
           <span class="line"></span><span class="sym">✦</span><span class="line"></span>
         </div>
       </div>
 
       <div class="calendar-card">
-        <div class="cal-month-title">Tháng 12 • Năm 2026</div>
+        <div class="cal-month-title">2026年 12月</div>
         <div class="cal-grid">
-          <div class="cal-dow">T2</div>
-          <div class="cal-dow">T3</div>
-          <div class="cal-dow">T4</div>
-          <div class="cal-dow">T5</div>
-          <div class="cal-dow">T6</div>
-          <div class="cal-dow">T7</div>
-          <div class="cal-dow" style="color:var(--crimson)">CN</div>
+          <div class="cal-dow">月</div>
+          <div class="cal-dow">火</div>
+          <div class="cal-dow">水</div>
+          <div class="cal-dow">木</div>
+          <div class="cal-dow">金</div>
+          <div class="cal-dow">土</div>
+          <div class="cal-dow" style="color:var(--crimson)">日</div>
 
           <div class="cal-day"></div>
           <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day sunday">6</div>
           <div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day sunday">13</div>
-          <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day wedding-day" title="Ngày Vu Quy 20/12/2026">20</div>
+          <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day wedding-day" title="結婚式 2026年12月20日">20</div>
           <div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day sunday">27</div>
           <div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
           <div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div>
@@ -1341,21 +1311,21 @@
       </div>
 
       <div class="countdown-wrap">
-        <div class="cd-heading">Cùng đếm ngược ngày chung đôi</div>
+        <div class="cd-heading">晴れの日まであと</div>
         <div class="cd-row">
-          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Ngày</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdHrs">00</div><div class="cd-lbl">Giờ</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Phút</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Giây</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">日</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdHrs">00</div><div class="cd-lbl">時間</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">分</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">秒</div></div>
         </div>
       </div>
     </section>
 
-    <!-- ---- LỊCH TRÌNH LỄ VU QUY ---- -->
+    <!-- ---- 当日のスケジュール ---- -->
     <section class="sec-wrap alt-bg">
       <div class="sec-head">
-        <div class="sec-kicker">Chương Trình Hôn Lễ</div>
-        <h2 class="sec-title">Lịch Trình Lễ Vu Quy</h2>
+        <div class="sec-kicker">Wedding Program</div>
+        <h2 class="sec-title">当日のタイムスケジュール</h2>
         <div class="sec-ornament">
           <span class="line"></span><span class="sym">囍</span><span class="line"></span>
         </div>
@@ -1364,75 +1334,75 @@
         <div class="sch-box">
           <div class="sch-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
           <div class="sch-time">10:30</div>
-          <div class="sch-label">Đón Tiếp Khách Mời</div>
+          <div class="sch-label">受付開始</div>
         </div>
         <div class="sch-box">
           <div class="sch-icon"><i class="fa-solid fa-ring"></i></div>
           <div class="sch-time">11:15</div>
-          <div class="sch-label">Nghi Lễ Vu Quy</div>
+          <div class="sch-label">挙式</div>
         </div>
         <div class="sch-box">
           <div class="sch-icon"><i class="fa-solid fa-utensils"></i></div>
           <div class="sch-time">11:45</div>
-          <div class="sch-label">Khai Tiệc Mừng</div>
+          <div class="sch-label">披露宴開宴</div>
         </div>
         <div class="sch-box">
           <div class="sch-icon"><i class="fa-solid fa-camera-retro"></i></div>
           <div class="sch-time">13:00</div>
-          <div class="sch-label">Chụp Ảnh Kỷ Niệm</div>
+          <div class="sch-label">記念撮影</div>
         </div>
       </div>
     </section>
 
-    <!-- ---- THỜI GIAN & ĐỊA ĐIỂM ---- -->
+    <!-- ---- 日時・会場のご案内 ---- -->
     <section class="sec-wrap" id="events">
       <div class="sec-head">
-        <div class="sec-kicker">Hân Hoan Chào Đón</div>
-        <h2 class="sec-title">Thời Gian & Địa Điểm</h2>
+        <div class="sec-kicker">Venue &amp; Access</div>
+        <h2 class="sec-title">日時・会場のご案内</h2>
         <div class="sec-ornament">
           <span class="line"></span><span class="sym">✦</span><span class="line"></span>
         </div>
       </div>
       <div class="event-card">
-        <span class="event-pill">Lễ Vu Quy</span>
-        <div class="event-time">11:00 • Chủ Nhật, 20/12/2026</div>
-        <div class="event-venue">Tư Gia Nhà Gái</div>
-        <div class="event-addr">Quảng Bình, Việt Nam</div>
+        <span class="event-pill">挙式・披露宴</span>
+        <div class="event-time">2026年12月20日（日）11:00〜</div>
+        <div class="event-venue">新婦ご実家（クアンビン省）</div>
+        <div class="event-addr">ベトナム社会主義共和国 クアンビン省</div>
         <div class="btn-row">
           <a href="https://maps.google.com/?q=Quang+Binh+Vietnam" target="_blank" class="btn-pill btn-maps">
-            <i class="fa-solid fa-location-dot"></i> Xem Bản Đồ
+            <i class="fa-solid fa-location-dot"></i> 地図を見る
           </a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=L%E1%BB%85+Vu+Quy+%C4%90%E1%BB%97+%C4%90%C3%B4ng+%26+Ph%E1%BA%A1m+Kh%C3%A1nh&dates=20261220T040000Z/20261220T070000Z&location=Qu%E1%BA%A3ng+B%C3%ACnh" target="_blank" class="btn-pill btn-cal">
-            <i class="fa-regular fa-calendar-plus"></i> Thêm Lịch
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E3%83%89%E3%83%BB%E3%83%89%E3%83%B3%EF%BC%86%E3%83%95%E3%82%A1%E3%83%A0%E3%83%BB%E3%82%AB%E3%82%A4%E3%83%B3+%E7%B5%90%E5%A9%9A%E6%8A%AB%E9%9C%B2%E5%AE%B4&dates=20261220T040000Z/20261220T070000Z&location=Quang+Binh+Vietnam" target="_blank" class="btn-pill btn-cal">
+            <i class="fa-regular fa-calendar-plus"></i> カレンダーに追加
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ---- ALBUM ẢNH ---- -->
+    <!-- ---- フォトギャラリー ---- -->
     <section class="sec-wrap alt-bg" id="gallery">
       <div class="sec-head">
-        <div class="sec-kicker">Khoảnh Khắc Kỷ Niệm</div>
-        <h2 class="sec-title">Album Ảnh Của Chúng Mình</h2>
+        <div class="sec-kicker">Our Memories</div>
+        <h2 class="sec-title">思い出のアルバム</h2>
         <div class="sec-ornament">
           <span class="line"></span><span class="sym">囍</span><span class="line"></span>
         </div>
       </div>
       <div class="gallery-grid">
         <div class="gallery-item full" onclick="openLightbox('images/snow.jpg')">
-          <img class="gallery-thumb" src="images/snow.jpg" alt="Dắt tay trên tuyết">
+          <img class="gallery-thumb" src="images/snow.jpg" alt="思い出の写真 1">
           <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
         </div>
         <div class="gallery-item" onclick="openLightbox('images/lake_sup.jpg')">
-          <img class="gallery-thumb" src="images/lake_sup.jpg" alt="Chèo thuyền trên hồ">
+          <img class="gallery-thumb" src="images/lake_sup.jpg" alt="思い出の写真 2">
           <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
         </div>
         <div class="gallery-item" onclick="openLightbox('images/shoes.jpg')">
-          <img class="gallery-thumb" src="images/shoes.jpg" alt="Giày sneaker đôi">
+          <img class="gallery-thumb" src="images/shoes.jpg" alt="思い出の写真 3">
           <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
         </div>
         <div class="gallery-item full" onclick="openLightbox('images/cover_art.jpg')">
-          <img class="gallery-thumb" src="images/cover_art.jpg" alt="Tranh vẽ đăng ký kết hôn">
+          <img class="gallery-thumb" src="images/cover_art.jpg" alt="思い出の写真 4">
           <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
         </div>
       </div>
@@ -1441,8 +1411,8 @@
     <!-- ---- RSVP ---- -->
     <section class="sec-wrap" id="rsvp">
       <div class="sec-head">
-        <div class="sec-kicker">Xác Nhận Tham Dự</div>
-        <h2 class="sec-title">Quý Khách Sẽ Đến Chung Vui Chứ?</h2>
+        <div class="sec-kicker">R.S.V.P</div>
+        <h2 class="sec-title">ご出欠のお返事</h2>
         <div class="sec-ornament">
           <span class="line"></span><span class="sym">✦</span><span class="line"></span>
         </div>
@@ -1450,101 +1420,101 @@
       <div class="rsvp-box">
         <form id="rsvpForm" onsubmit="handleRsvp(event)">
           <div class="form-group">
-            <label>Họ và tên Quý khách</label>
-            <input type="text" class="form-input" id="rsvpName" required placeholder="Nhập họ tên của bạn">
+            <label>お名前</label>
+            <input type="text" class="form-input" id="rsvpName" required placeholder="お名前をご入力ください">
           </div>
           <div class="form-group">
-            <label>Quý khách có thể thu xếp tham dự chứ?</label>
+            <label>ご出欠をお知らせください</label>
             <div class="radio-grid">
               <label>
                 <input type="radio" name="att" value="yes" checked>
-                <div class="radio-pill"><i class="fa-solid fa-circle-check"></i> Sẽ tham dự</div>
+                <div class="radio-pill"><i class="fa-solid fa-circle-check"></i> ご出席</div>
               </label>
               <label>
                 <input type="radio" name="att" value="no">
-                <div class="radio-pill"><i class="fa-solid fa-face-sad-tear"></i> Rất tiếc, vắng mặt</div>
+                <div class="radio-pill"><i class="fa-solid fa-face-sad-tear"></i> ご欠席</div>
               </label>
             </div>
           </div>
           <div class="form-group">
-            <label>Số lượng người tham dự</label>
+            <label>ご出席人数</label>
             <select class="form-select" id="rsvpCount">
-              <option value="1">1 người (Đi một mình)</option>
-              <option value="2">2 người (Đi cùng người thương)</option>
-              <option value="3+">Gia đình (3 người trở lên)</option>
+              <option value="1">1名様</option>
+              <option value="2">2名様（お連れ様とご一緒）</option>
+              <option value="3+">ご家族（3名様以上）</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Gửi lời chúc phúc đến Đỗ Đông & Phạm Khánh</label>
-            <textarea class="form-textarea" id="rsvpMsg" rows="3" placeholder="Chúc hai bạn trăm năm hạnh phúc, bạc đầu giai lão..."></textarea>
+            <label>新郎新婦へのお祝いメッセージ</label>
+            <textarea class="form-textarea" id="rsvpMsg" rows="3" placeholder="末永くお幸せに、お二人の門出を心よりお祝い申し上げます..."></textarea>
           </div>
           <button type="submit" class="btn-submit" id="rsvpSubmitBtn">
             <i class="fa-solid fa-paper-plane"></i>
-            <span>Gửi Xác Nhận Tham Dự</span>
+            <span>出欠を送信する</span>
           </button>
           <div id="rsvpStatus" style="display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-size:0.9rem;text-align:center;font-weight:600;"></div>
         </form>
       </div>
     </section>
 
-    <!-- ---- SỔ LƯU BÚT ---- -->
+    <!-- ---- お祝いメッセージ ---- -->
     <section class="sec-wrap alt-bg">
       <div class="sec-head">
-        <div class="sec-kicker">Gửi Gắm Yêu Thương</div>
-        <h2 class="sec-title">Sổ Lưu Bút Online</h2>
+        <div class="sec-kicker">Guestbook</div>
+        <h2 class="sec-title">お祝いメッセージ</h2>
         <div class="sec-ornament">
           <span class="line"></span><span class="sym">囍</span><span class="line"></span>
         </div>
       </div>
       <div class="wishes-scroll" id="wishesBoard">
-        <div class="wish-card" style="text-align:center;color:var(--text-muted);font-style:italic;">
-          Hãy là người đầu tiên gửi lời chúc phúc đến Đỗ Đông & Phạm Khánh ❤️
+        <div class="wish-card" style="text-align:center;color:var(--text-muted);">
+          お二人への最初のお祝いメッセージをお送りください ❤️
         </div>
       </div>
     </section>
 
-    <!-- ---- FOOTER ---- -->
+    <!-- ---- フッター ---- -->
     <footer class="footer-wrap">
       <div class="footer-songhy">囍</div>
-      <div class="footer-title">Trân Trọng Cảm Ơn!</div>
-      <p class="footer-sub">Rất hân hạnh được đón tiếp Quý khách tại Quảng Bình trong ngày Lễ Vu Quy của gia đình chúng tôi!</p>
+      <div class="footer-title">心より感謝申し上げます</div>
+      <p class="footer-sub">クアンビンにて皆様にお会いできますことを、<br>心より楽しみにお待ち申し上げております。</p>
     </footer>
   </div>
 
-  <!-- Bottom Nav -->
+  <!-- ボトムナビ -->
   <div class="bottom-nav">
-    <a href="#couple" class="nav-link"><i class="fa-solid fa-heart"></i><span>Đôi Uyên</span></a>
-    <a href="#events" class="nav-link"><i class="fa-solid fa-calendar-check"></i><span>Lễ Vu Quy</span></a>
-    <a href="#gallery" class="nav-link"><i class="fa-solid fa-images"></i><span>Ảnh Cưới</span></a>
-    <a href="#rsvp" class="nav-link"><i class="fa-solid fa-envelope-circle-check"></i><span>Xác Nhận</span></a>
+    <a href="#couple" class="nav-link"><i class="fa-solid fa-heart"></i><span>新郎新婦</span></a>
+    <a href="#events" class="nav-link"><i class="fa-solid fa-calendar-check"></i><span>会場案内</span></a>
+    <a href="#gallery" class="nav-link"><i class="fa-solid fa-images"></i><span>アルバム</span></a>
+    <a href="#rsvp" class="nav-link"><i class="fa-solid fa-envelope-circle-check"></i><span>ご出欠</span></a>
   </div>
 
-  <!-- Lightbox -->
+  <!-- ライトボックス -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <div class="lightbox-close"><i class="fa-solid fa-xmark"></i></div>
     <img id="lightboxImg" src="" alt="">
   </div>
 
   <script>
-    /* 1. KHÁCH MỜI TỪ URL */
+    /* 1. URLパラメータからのゲスト名設定 */
     (function(){
       const p = new URLSearchParams(location.search);
       let name = p.get('to') || p.get('guest') || p.get('name');
       const prefix = p.get('prefix');
       const plus = p.get('plus');
-      let finalName = 'Quý Khách';
+      let finalName = 'ご来賓の皆様';
       if (name) {
         name = name.trim();
-        finalName = prefix ? `${prefix} ${name}` : name;
-        if (plus === '1' || plus === 'true') finalName += ' & Người thương';
+        finalName = prefix ? `${prefix} ${name} 様` : `${name} 様`;
+        if (plus === '1' || plus === 'true') finalName += '・お連れ様';
       }
       document.getElementById('envGuestName').textContent = finalName;
       document.getElementById('mainGuestName').textContent = finalName;
       const ri = document.getElementById('rsvpName');
-      if (ri && name) ri.value = finalName;
+      if (ri && name) ri.value = name;
     })();
 
-    /* 2. BÌ THƯ 3D + NHẠC CƯỚI */
+    /* 2. 両開き扉アニメーション + BGM再生 */
     const overlay = document.getElementById('envOverlay');
     const env3D = document.getElementById('env3D');
     const waxSeal = document.getElementById('waxSeal');
@@ -1560,19 +1530,19 @@
       bgm.play().then(() => {
         playing = true;
         disc.classList.add('playing');
-        musicTxt.textContent = 'Một Đời: Đang phát';
-      }).catch(() => { musicTxt.textContent = 'Một Đời: Chạm để bật'; });
+        musicTxt.textContent = 'BGM: 再生中';
+      }).catch(() => { musicTxt.textContent = 'BGM: タップで再生'; });
     }
     function toggleMusic(){
       if (playing) {
         bgm.pause(); playing = false;
         disc.classList.remove('playing');
-        musicTxt.textContent = 'Một Đời: Đã tắt';
+        musicTxt.textContent = 'BGM: 一時停止';
       } else {
         bgm.play().then(() => {
           playing = true;
           disc.classList.add('playing');
-          musicTxt.textContent = 'Một Đời: Đang phát';
+          musicTxt.textContent = 'BGM: 再生中';
         });
       }
     }
@@ -1587,7 +1557,7 @@
     waxSeal.addEventListener('click', e => { e.stopPropagation(); openEnvelope(); });
     env3D.addEventListener('click', openEnvelope);
 
-    /* 3. ĐỒNG HỒ ĐẾM NGƯỢC */
+    /* 3. カウントダウン */
     const target = new Date('2026-12-20T11:00:00').getTime();
     function tick(){
       const diff = target - Date.now();
@@ -1607,7 +1577,7 @@
     }
     setInterval(tick, 1000); tick();
 
-    /* 4. LIGHTBOX */
+    /* 4. ライトボックス */
     function openLightbox(src){
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightbox').classList.add('active');
@@ -1616,8 +1586,7 @@
       document.getElementById('lightbox').classList.remove('active');
     }
 
-    /* 5. RSVP & SỔ LƯU BÚT KẾT NỐI GOOGLE SHEETS */
-    // Dán URL Web App từ Google Apps Script vào giữa 2 dấu nháy bên dưới:
+    /* 5. RSVP & お祝いメッセージ（Google Sheets連携） */
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEWTWsOhyNyqHsrs26_FsxMdsKnU0weILjzCfJMLcYiXR4VbmXU51IuJzPqL-QXVnFmA/exec';
 
     function escapeHtml(str){
@@ -1646,7 +1615,7 @@
           });
         }
       } catch (err) {
-        // Giữ nguyên trạng thái hiện tại nếu không tải được
+        // 読み込み失敗時はデフォルト表示を維持
       }
     }
     loadWishes();
@@ -1669,12 +1638,12 @@
       const btn = document.getElementById('rsvpSubmitBtn');
 
       if (!name) {
-        showRsvpStatus('Vui lòng nhập họ tên của Quý khách!', false);
+        showRsvpStatus('お名前をご入力ください。', false);
         return;
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang gửi xác nhận...</span>';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>送信中...</span>';
 
       if (GOOGLE_SCRIPT_URL) {
         try {
@@ -1685,32 +1654,32 @@
             body: JSON.stringify({ name, attendance: att, count, message: msg })
           });
         } catch (err) {
-          showRsvpStatus('Không gửi được lúc này, Quý khách vui lòng thử lại sau!', false);
+          showRsvpStatus('送信に失敗いたしました。恐れ入りますが時間をおいて再度お試しください。', false);
           btn.disabled = false;
-          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Gửi Xác Nhận Tham Dự</span>';
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>出欠を送信する</span>';
           return;
         }
       }
 
       if (msg) {
         const board = document.getElementById('wishesBoard');
-        if (board.children.length === 1 && board.firstElementChild.textContent.includes('Hãy là người đầu tiên')) {
+        if (board.children.length === 1 && board.firstElementChild.textContent.includes('最初のお祝いメッセージ')) {
           board.innerHTML = '';
         }
-        board.prepend(renderWishCard(name, 'Vừa xong', msg));
+        board.prepend(renderWishCard(name, 'たった今', msg));
       }
 
       const reply = att === 'yes'
-        ? `Trân trọng cảm ơn ${name}! Gia đình Đỗ Đông & Phạm Khánh rất vinh hạnh được đón tiếp Quý khách!`
-        : `Cảm ơn ${name} đã gửi lời chúc phúc! Tình cảm của Quý khách là món quà vô giá đối với hai con.`;
+        ? `${name} 様、ご出席のご連絡ありがとうございます。当日お会いできますことを心より楽しみにしております。`
+        : `${name} 様、温かいお祝いのお言葉をありがとうございます。皆様のお気持ちを胸に新たな一歩を踏み出してまいります。`;
       showRsvpStatus(reply, true);
 
       document.getElementById('rsvpMsg').value = '';
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Gửi Xác Nhận Tham Dự</span>';
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>出欠を送信する</span>';
     }
 
-    /* 6. CÁNH HOA ĐÀO / MAI VÀNG RƠI NHẸ */
+    /* 6. 花びら・金箔アニメーション */
     const canvas = document.getElementById('petalCanvas');
     const ctx = canvas.getContext('2d');
     let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
