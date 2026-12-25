@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -14,7 +15,9 @@
   <!-- Google Fonts: 日本語明朝体・ゴシック体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -24,34 +27,38 @@
        伝統的な紅白・金箔カラーパレット
        ============================================================ */
     :root {
-      --crimson:       #8b1822;
-      --crimson-deep:  #5a0c14;
-      --crimson-soft:  #f9ecee;
-      --gold:          #c29238;
-      --gold-bright:   #e3be68;
-      --gold-deep:     #966b1e;
-      --gold-grad:     linear-gradient(135deg, #e5c46b 0%, #c29238 50%, #9b6f1f 100%);
-      --paper:         #fbf6ee;
-      --paper-card:    #fffdf9;
-      --paper-alt:     #f5ecde;
-      --text:          #2c1816;
-      --text-muted:    #755c57;
-      --border-gold:   rgba(194, 146, 56, 0.42);
-      --shadow-card:   0 10px 30px rgba(90, 12, 20, 0.08);
+      --crimson: #8b1822;
+      --crimson-deep: #5a0c14;
+      --crimson-soft: #f9ecee;
+      --gold: #c29238;
+      --gold-bright: #e3be68;
+      --gold-deep: #966b1e;
+      --gold-grad: linear-gradient(135deg, #e5c46b 0%, #c29238 50%, #9b6f1f 100%);
+      --paper: #fbf6ee;
+      --paper-card: #fffdf9;
+      --paper-alt: #f5ecde;
+      --text: #2c1816;
+      --text-muted: #755c57;
+      --border-gold: rgba(194, 146, 56, 0.42);
+      --shadow-card: 0 10px 30px rgba(90, 12, 20, 0.08);
 
-      --font-display:  'Shippori Mincho', 'Noto Serif JP', serif;
-      --font-serif:    'Noto Serif JP', 'Cormorant Garamond', serif;
-      --font-body:     'Zen Kaku Gothic New', 'Noto Serif JP', sans-serif;
+      --font-display: 'Shippori Mincho', 'Noto Serif JP', serif;
+      --font-serif: 'Noto Serif JP', 'Cormorant Garamond', serif;
+      --font-body: 'Zen Kaku Gothic New', 'Noto Serif JP', sans-serif;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       background: radial-gradient(circle at top, #3b0a10 0%, #1d0407 100%);
@@ -101,6 +108,7 @@
       background: rgba(24, 3, 6, 0.45);
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
+
     .envelope-overlay.unsealed {
       opacity: 0;
       visibility: hidden;
@@ -131,12 +139,14 @@
       backface-visibility: hidden;
       z-index: 2;
     }
+
     .gate-door.left {
       left: 0;
       transform-origin: left center;
       border-right: 1px solid rgba(227, 190, 104, 0.6);
       box-shadow: inset -12px 0 30px rgba(0, 0, 0, 0.28);
     }
+
     .gate-door.right {
       right: 0;
       transform-origin: right center;
@@ -152,12 +162,14 @@
       border: 1.5px solid rgba(227, 190, 104, 0.55);
       pointer-events: none;
     }
+
     .gate-door.left::before {
       left: 14px;
       right: 6px;
       border-right: none;
       border-radius: 10px 0 0 10px;
     }
+
     .gate-door.right::before {
       left: 6px;
       right: 14px;
@@ -168,6 +180,7 @@
     .envelope-overlay.opening .gate-door.left {
       transform: rotateY(-108deg);
     }
+
     .envelope-overlay.opening .gate-door.right {
       transform: rotateY(108deg);
     }
@@ -184,6 +197,7 @@
       text-align: center;
       transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
     }
+
     .envelope-overlay.opening .gate-centerpiece {
       opacity: 0;
       transform: scale(1.14);
@@ -197,6 +211,7 @@
       color: var(--gold-bright);
       margin-bottom: 8px;
     }
+
     .gate-ceremony {
       font-family: var(--font-serif);
       font-size: 1.1rem;
@@ -204,6 +219,7 @@
       margin-bottom: 6px;
       letter-spacing: 1px;
     }
+
     .gate-couple {
       font-family: var(--font-display);
       font-size: 1.85rem;
@@ -224,6 +240,7 @@
       justify-content: center;
       margin-bottom: 26px;
     }
+
     .wax-halo {
       position: absolute;
       inset: 0;
@@ -231,9 +248,13 @@
       border: 1.5px dashed rgba(227, 190, 104, 0.72);
       animation: slowSpin 16s linear infinite;
     }
+
     @keyframes slowSpin {
-      100% { transform: rotate(360deg); }
+      100% {
+        transform: rotate(360deg);
+      }
     }
+
     .wax-seal {
       width: 88px;
       height: 88px;
@@ -254,10 +275,19 @@
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       animation: sealPulse 2.4s ease-in-out infinite;
     }
+
     @keyframes sealPulse {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.06); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
     }
+
     .wax-seal:hover {
       transform: scale(1.12);
     }
@@ -271,12 +301,14 @@
       max-width: 90%;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
+
     .letter-guest-label {
       font-family: var(--font-serif);
       font-size: 0.88rem;
       color: var(--text-muted);
       letter-spacing: 1px;
     }
+
     .letter-guest-name {
       font-family: var(--font-display);
       font-size: 1.45rem;
@@ -301,6 +333,7 @@
       padding: 9px 16px;
       border-bottom: 1px solid var(--border-gold);
     }
+
     .top-monogram {
       font-family: var(--font-display);
       font-weight: 700;
@@ -311,6 +344,7 @@
       align-items: center;
       gap: 6px;
     }
+
     .music-badge {
       display: flex;
       align-items: center;
@@ -322,6 +356,7 @@
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(139, 24, 34, 0.08);
     }
+
     .music-disc {
       width: 22px;
       height: 22px;
@@ -334,8 +369,17 @@
       font-size: 0.65rem;
       border: 1px solid var(--gold);
     }
-    .music-disc.playing { animation: spinDisc 3s linear infinite; }
-    @keyframes spinDisc { 100% { transform: rotate(360deg); } }
+
+    .music-disc.playing {
+      animation: spinDisc 3s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
     .music-title-text {
       font-family: var(--font-serif);
       font-size: 0.82rem;
@@ -361,6 +405,7 @@
       box-shadow: 0 12px 35px rgba(90, 12, 20, 0.09);
       text-align: center;
     }
+
     .traditional-frame::before {
       content: '';
       position: absolute;
@@ -378,10 +423,29 @@
       opacity: 0.78;
       pointer-events: none;
     }
-    .corner-tl { top: 10px; left: 10px; }
-    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
-    .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-    .corner-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+    .corner-tl {
+      top: 10px;
+      left: 10px;
+    }
+
+    .corner-tr {
+      top: 10px;
+      right: 10px;
+      transform: scaleX(-1);
+    }
+
+    .corner-bl {
+      bottom: 10px;
+      left: 10px;
+      transform: scaleY(-1);
+    }
+
+    .corner-br {
+      bottom: 10px;
+      right: 10px;
+      transform: scale(-1);
+    }
 
     .songhy-emblem {
       display: inline-flex;
@@ -409,6 +473,7 @@
       color: var(--gold-deep);
       margin-bottom: 4px;
     }
+
     .hero-sub-ceremony {
       font-family: var(--font-serif);
       font-size: 1.05rem;
@@ -429,13 +494,17 @@
       position: relative;
       background: #fff;
     }
+
     .hero-arch-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 1.2s ease;
     }
-    .hero-arch-frame:hover img { transform: scale(1.04); }
+
+    .hero-arch-frame:hover img {
+      transform: scale(1.04);
+    }
 
     .arch-badge {
       position: absolute;
@@ -462,6 +531,7 @@
       margin-bottom: 10px;
       letter-spacing: 1px;
     }
+
     .hero-couple-name .ampersand {
       display: block;
       font-family: 'Cormorant Garamond', serif;
@@ -508,6 +578,7 @@
       box-shadow: var(--shadow-card);
       z-index: 10;
     }
+
     .vip-label {
       display: inline-block;
       background: var(--crimson);
@@ -521,6 +592,7 @@
       margin-bottom: 10px;
       border: 1px solid var(--gold-bright);
     }
+
     .vip-guest-name {
       font-family: var(--font-display);
       font-size: 1.65rem;
@@ -529,6 +601,7 @@
       line-height: 1.3;
       margin: 4px 0 12px;
     }
+
     .vip-quote {
       font-family: var(--font-serif);
       font-size: 0.96rem;
@@ -543,6 +616,7 @@
       padding: 30px 20px;
       position: relative;
     }
+
     .sec-wrap.alt-bg {
       background: var(--paper-alt);
       border-top: 1px solid rgba(194, 146, 56, 0.2);
@@ -553,6 +627,7 @@
       text-align: center;
       margin-bottom: 24px;
     }
+
     .sec-kicker {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -561,6 +636,7 @@
       color: var(--gold-deep);
       margin-bottom: 3px;
     }
+
     .sec-title {
       font-family: var(--font-display);
       font-size: 1.45rem;
@@ -568,6 +644,7 @@
       color: var(--crimson);
       letter-spacing: 1px;
     }
+
     .sec-ornament {
       display: flex;
       align-items: center;
@@ -575,11 +652,13 @@
       gap: 10px;
       margin-top: 8px;
     }
+
     .sec-ornament span.line {
       width: 44px;
       height: 1.5px;
       background: var(--gold-grad);
     }
+
     .sec-ornament span.sym {
       color: var(--crimson);
       font-size: 0.85rem;
@@ -593,6 +672,7 @@
       flex-direction: column;
       gap: 18px;
     }
+
     .person-card {
       background: var(--paper-card);
       border-radius: 16px;
@@ -604,10 +684,12 @@
       box-shadow: var(--shadow-card);
       position: relative;
     }
+
     .person-card.reverse {
       flex-direction: row-reverse;
       text-align: right;
     }
+
     .avatar-ring {
       width: 104px;
       height: 104px;
@@ -617,6 +699,7 @@
       background: var(--gold-grad);
       box-shadow: 0 6px 18px rgba(139, 24, 34, 0.16);
     }
+
     .avatar-ring img {
       width: 100%;
       height: 100%;
@@ -624,6 +707,7 @@
       object-fit: cover;
       border: 2.5px solid #fff;
     }
+
     .person-role {
       font-family: var(--font-display);
       font-size: 0.8rem;
@@ -631,6 +715,7 @@
       font-weight: 700;
       color: var(--gold-deep);
     }
+
     .person-name {
       font-family: var(--font-display);
       font-size: 1.45rem;
@@ -639,6 +724,7 @@
       line-height: 1.25;
       margin: 4px 0 6px;
     }
+
     .person-desc {
       font-size: 0.85rem;
       color: var(--text-muted);
@@ -657,6 +743,7 @@
       margin-bottom: 20px;
       text-align: center;
     }
+
     .cal-month-title {
       font-family: var(--font-display);
       font-size: 1.15rem;
@@ -667,12 +754,14 @@
       padding-bottom: 8px;
       border-bottom: 1px dashed var(--border-gold);
     }
+
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
       font-size: 0.86rem;
     }
+
     .cal-dow {
       font-family: var(--font-display);
       font-weight: 700;
@@ -680,6 +769,7 @@
       padding-bottom: 4px;
       font-size: 0.8rem;
     }
+
     .cal-day {
       height: 34px;
       display: flex;
@@ -689,10 +779,12 @@
       color: var(--text);
       font-weight: 500;
     }
+
     .cal-day.sunday {
       color: var(--crimson);
       font-weight: 600;
     }
+
     .cal-day.wedding-day {
       background: var(--crimson);
       color: #fff6e6;
@@ -701,9 +793,17 @@
       box-shadow: 0 3px 10px rgba(139, 24, 34, 0.35);
       animation: heartbeat 1.8s infinite;
     }
+
     @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.08); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.08);
+      }
     }
 
     .countdown-wrap {
@@ -715,6 +815,7 @@
       box-shadow: 0 12px 32px rgba(90, 12, 20, 0.28);
       color: #fff6e6;
     }
+
     .cd-heading {
       font-family: var(--font-display);
       font-size: 1.25rem;
@@ -722,11 +823,13 @@
       margin-bottom: 16px;
       letter-spacing: 1px;
     }
+
     .cd-row {
       display: flex;
       justify-content: center;
       gap: 10px;
     }
+
     .cd-box {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(227, 190, 104, 0.38);
@@ -734,6 +837,7 @@
       padding: 10px 8px;
       min-width: 64px;
     }
+
     .cd-num {
       font-family: var(--font-display);
       font-size: 1.8rem;
@@ -741,6 +845,7 @@
       color: #fff;
       line-height: 1;
     }
+
     .cd-lbl {
       font-family: var(--font-serif);
       font-size: 0.8rem;
@@ -756,6 +861,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
+
     .sch-box {
       background: var(--paper-card);
       border-radius: 16px;
@@ -765,7 +871,11 @@
       box-shadow: var(--shadow-card);
       transition: transform 0.2s;
     }
-    .sch-box:hover { transform: translateY(-3px); }
+
+    .sch-box:hover {
+      transform: translateY(-3px);
+    }
+
     .sch-icon {
       width: 44px;
       height: 44px;
@@ -779,6 +889,7 @@
       justify-content: center;
       margin-bottom: 8px;
     }
+
     .sch-time {
       font-family: var(--font-display);
       font-size: 1.4rem;
@@ -786,6 +897,7 @@
       color: var(--crimson);
       line-height: 1.1;
     }
+
     .sch-label {
       font-family: var(--font-serif);
       font-size: 0.98rem;
@@ -806,6 +918,7 @@
       box-shadow: var(--shadow-card);
       position: relative;
     }
+
     .event-pill {
       display: inline-block;
       background: var(--crimson);
@@ -819,6 +932,7 @@
       margin-bottom: 14px;
       border: 1px solid var(--gold-bright);
     }
+
     .event-time {
       font-family: var(--font-display);
       font-size: 1.2rem;
@@ -826,6 +940,7 @@
       color: var(--crimson);
       margin-bottom: 6px;
     }
+
     .event-venue {
       font-family: var(--font-serif);
       font-size: 1.2rem;
@@ -833,17 +948,20 @@
       color: var(--text);
       margin-bottom: 4px;
     }
+
     .event-addr {
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-bottom: 20px;
     }
+
     .btn-row {
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
     }
+
     .btn-pill {
       display: inline-flex;
       align-items: center;
@@ -856,18 +974,26 @@
       text-decoration: none;
       transition: all 0.2s;
     }
+
     .btn-maps {
       background: var(--crimson);
       color: #fff6e6;
       border: 1px solid var(--gold);
     }
-    .btn-maps:hover { background: var(--crimson-deep); }
+
+    .btn-maps:hover {
+      background: var(--crimson-deep);
+    }
+
     .btn-cal {
       background: #fff;
       color: var(--crimson);
       border: 1.5px solid var(--gold);
     }
-    .btn-cal:hover { background: var(--paper-alt); }
+
+    .btn-cal:hover {
+      background: var(--paper-alt);
+    }
 
     /* ============================================================
        10. フォトギャラリー
@@ -877,6 +1003,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
+
     .gallery-item {
       border-radius: 12px;
       overflow: hidden;
@@ -886,7 +1013,11 @@
       outline: 1px solid var(--border-gold);
       box-shadow: 0 5px 15px rgba(90, 12, 20, 0.1);
     }
-    .gallery-item.full { grid-column: span 2; }
+
+    .gallery-item.full {
+      grid-column: span 2;
+    }
+
     .gallery-thumb {
       width: 100%;
       height: 195px;
@@ -894,8 +1025,15 @@
       display: block;
       transition: transform 0.4s ease;
     }
-    .gallery-item.full .gallery-thumb { height: 250px; }
-    .gallery-item:hover .gallery-thumb { transform: scale(1.04); }
+
+    .gallery-item.full .gallery-thumb {
+      height: 250px;
+    }
+
+    .gallery-item:hover .gallery-thumb {
+      transform: scale(1.04);
+    }
+
     .gallery-overlay {
       position: absolute;
       inset: 0;
@@ -908,7 +1046,10 @@
       opacity: 0;
       transition: opacity 0.3s;
     }
-    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
 
     .lightbox {
       position: fixed;
@@ -920,7 +1061,11 @@
       justify-content: center;
       padding: 14px;
     }
-    .lightbox.active { display: flex; }
+
+    .lightbox.active {
+      display: flex;
+    }
+
     .lightbox img {
       max-width: 95vw;
       max-height: 85vh;
@@ -928,6 +1073,7 @@
       border: 2px solid var(--gold);
       object-fit: contain;
     }
+
     .lightbox-close {
       position: absolute;
       top: 18px;
@@ -952,10 +1098,12 @@
       border: 1.5px solid var(--gold);
       box-shadow: var(--shadow-card);
     }
+
     .form-group {
       margin-bottom: 15px;
       text-align: left;
     }
+
     .form-group label {
       display: block;
       font-family: var(--font-serif);
@@ -964,7 +1112,10 @@
       color: var(--text);
       margin-bottom: 6px;
     }
-    .form-input, .form-select, .form-textarea {
+
+    .form-input,
+    .form-select,
+    .form-textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid rgba(194, 146, 56, 0.45);
@@ -974,15 +1125,23 @@
       outline: none;
       background: #fff;
     }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
       border-color: var(--crimson);
     }
+
     .radio-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    .radio-grid input { display: none; }
+
+    .radio-grid input {
+      display: none;
+    }
+
     .radio-pill {
       border: 1px solid rgba(194, 146, 56, 0.45);
       border-radius: 10px;
@@ -998,12 +1157,14 @@
       gap: 6px;
       background: #fff;
     }
-    .radio-grid input:checked + .radio-pill {
+
+    .radio-grid input:checked+.radio-pill {
       background: var(--crimson-soft);
       border-color: var(--crimson);
       color: var(--crimson);
       font-weight: 700;
     }
+
     .btn-submit {
       width: 100%;
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
@@ -1032,6 +1193,7 @@
       gap: 12px;
       padding-right: 4px;
     }
+
     .wish-card {
       background: var(--paper-card);
       border-radius: 14px;
@@ -1039,6 +1201,7 @@
       border: 1px solid var(--border-gold);
       box-shadow: 0 3px 10px rgba(90, 12, 20, 0.05);
     }
+
     .wish-author {
       font-family: var(--font-serif);
       font-weight: 700;
@@ -1048,11 +1211,13 @@
       justify-content: space-between;
       margin-bottom: 4px;
     }
+
     .wish-date {
       font-size: 0.75rem;
       font-weight: 500;
       color: var(--text-muted);
     }
+
     .wish-text {
       font-size: 0.9rem;
       color: var(--text);
@@ -1068,11 +1233,13 @@
       background: linear-gradient(180deg, var(--paper) 0%, #f1e4d1 100%);
       border-top: 1.5px solid var(--gold);
     }
+
     .footer-songhy {
       font-size: 2rem;
       color: var(--crimson);
       margin-bottom: 8px;
     }
+
     .footer-title {
       font-family: var(--font-display);
       font-size: 1.75rem;
@@ -1080,6 +1247,7 @@
       color: var(--crimson);
       line-height: 1.3;
     }
+
     .footer-sub {
       font-family: var(--font-serif);
       font-size: 0.95rem;
@@ -1104,6 +1272,7 @@
       z-index: 80;
       box-shadow: 0 -4px 20px rgba(90, 12, 20, 0.1);
     }
+
     .nav-link {
       display: flex;
       flex-direction: column;
@@ -1117,10 +1286,18 @@
       transition: color 0.2s;
       padding: 3px 6px;
     }
-    .nav-link i { font-size: 1.05rem; }
-    .nav-link:hover, .nav-link.active { color: var(--crimson); }
+
+    .nav-link i {
+      font-size: 1.05rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--crimson);
+    }
   </style>
 </head>
+
 <body>
 
   <!-- 桜・金箔の花びらアニメーション -->
@@ -1140,8 +1317,8 @@
       <div class="gate-door right"></div>
 
       <div class="gate-centerpiece">
-        <div class="gate-kicker">謹啓　御結婚御披露宴のご案内</div>
-        <div class="gate-ceremony">新婦ご実家での挙式・披露宴</div>
+        <div class="gate-kicker">御結婚御披露宴のご案内</div>
+        <div class="gate-ceremony">新婦実家にて執り行う挙式・披露宴</div>
         <div class="gate-couple">ド・ドン &amp; ファム・カイン</div>
 
         <div class="wax-seal-wrap">
@@ -1151,7 +1328,7 @@
 
         <div class="gate-guest-plaque">
           <div class="letter-guest-label">謹んでご案内申し上げます</div>
-          <div class="letter-guest-name" id="envGuestName">ご来賓の皆様</div>
+          <div class="letter-guest-name" id="envGuestName">大切な皆様へ</div>
         </div>
       </div>
     </div>
@@ -1180,24 +1357,24 @@
     <section class="hero-section">
       <div class="traditional-frame">
         <svg class="corner-svg corner-tl" viewBox="0 0 40 40" fill="none">
-          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2"/>
-          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5"/>
-          <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2" />
+          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5" />
+          <circle cx="14" cy="14" r="2.5" fill="currentColor" />
         </svg>
         <svg class="corner-svg corner-tr" viewBox="0 0 40 40" fill="none">
-          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2"/>
-          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5"/>
-          <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2" />
+          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5" />
+          <circle cx="14" cy="14" r="2.5" fill="currentColor" />
         </svg>
         <svg class="corner-svg corner-bl" viewBox="0 0 40 40" fill="none">
-          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2"/>
-          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5"/>
-          <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2" />
+          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5" />
+          <circle cx="14" cy="14" r="2.5" fill="currentColor" />
         </svg>
         <svg class="corner-svg corner-br" viewBox="0 0 40 40" fill="none">
-          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2"/>
-          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5"/>
-          <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+          <path d="M2 38V6C2 3.8 3.8 2 6 2H38" stroke="currentColor" stroke-width="2" />
+          <path d="M8 26V10C8 8.9 8.9 8 10 8H26" stroke="#c29238" stroke-width="1.5" />
+          <circle cx="14" cy="14" r="2.5" fill="currentColor" />
         </svg>
 
         <div class="songhy-emblem">囍</div>
@@ -1217,7 +1394,7 @@
 
         <div class="hero-location">
           <i class="fa-solid fa-location-dot" style="color:var(--crimson);margin-right:5px;"></i>
-          ベトナム・クアンビン省（新婦ご実家）
+          ベトナム・クアンビン省（新婦実家）
         </div>
 
         <div class="hero-date-band">
@@ -1229,12 +1406,17 @@
     <!-- ---- 招待メッセージカード ---- -->
     <div class="vip-invite-card">
       <span class="vip-label">ご招待申し上げます</span>
-      <div class="vip-guest-name" id="mainGuestName">ご来賓の皆様</div>
+      <div class="vip-guest-name" id="mainGuestName">大切な皆様へ</div>
       <p class="vip-quote">
-        謹啓　皆様におかれましては益々ご清栄のこととお慶び申し上げます。<br>
-        このたび私たち二人は結婚式を挙げることとなりました。<br>
-        つきましては日頃お世話になっております皆様をお招きし、ささやかながら小宴を催したく存じます。<br>
-        ご多用中とは存じますが、ぜひご臨席賜りますよう心よりお願い申し上げます。
+        謹啓　皆様におかれましては<br>
+        益々ご清栄のこととお慶び申し上げます<br>
+        このたび私たち二人は<br>
+        結婚式を挙げることとなりました<br>
+        つきましては日頃お世話になっております皆様をお招きし<br>
+        ささやかながら小宴を催したく存じます<br>
+        ご多用中とは存じますが<br>
+        ぜひご臨席賜りますよう心よりお願い申し上げます<br>
+        <span style="display:block;text-align:right;margin-top:8px;font-weight:600;color:var(--crimson);">謹白</span>
       </p>
     </div>
 
@@ -1257,8 +1439,8 @@
             <div class="person-role">新郎</div>
             <div class="person-name">ド・ドン</div>
             <div class="person-desc">
-              温かくユーモアあふれる青年。<br>
-              いつも笑顔と幸せを届けてくれます。
+              温かい心とユーモアを持ち合わせ<br>
+              いつも周りに笑顔を届ける存在です
             </div>
           </div>
         </div>
@@ -1271,8 +1453,8 @@
             <div class="person-role">新婦</div>
             <div class="person-name">ファム・カイン</div>
             <div class="person-desc">
-              優しくて可愛らしい女性。<br>
-              いつも隣で支えてくれる大切な存在です。
+              優しさと明るい笑顔が魅力で<br>
+              いつも温かく支えてくれる大切な人です
             </div>
           </div>
         </div>
@@ -1301,22 +1483,62 @@
           <div class="cal-dow" style="color:var(--crimson)">日</div>
 
           <div class="cal-day"></div>
-          <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day sunday">6</div>
-          <div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day sunday">13</div>
-          <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day wedding-day" title="結婚式 2026年12月20日">20</div>
-          <div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day sunday">27</div>
-          <div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
-          <div class="cal-day"></div><div class="cal-day"></div><div class="cal-day"></div>
+          <div class="cal-day">1</div>
+          <div class="cal-day">2</div>
+          <div class="cal-day">3</div>
+          <div class="cal-day">4</div>
+          <div class="cal-day">5</div>
+          <div class="cal-day sunday">6</div>
+          <div class="cal-day">7</div>
+          <div class="cal-day">8</div>
+          <div class="cal-day">9</div>
+          <div class="cal-day">10</div>
+          <div class="cal-day">11</div>
+          <div class="cal-day">12</div>
+          <div class="cal-day sunday">13</div>
+          <div class="cal-day">14</div>
+          <div class="cal-day">15</div>
+          <div class="cal-day">16</div>
+          <div class="cal-day">17</div>
+          <div class="cal-day">18</div>
+          <div class="cal-day">19</div>
+          <div class="cal-day wedding-day" title="結婚式 2026年12月20日">20</div>
+          <div class="cal-day">21</div>
+          <div class="cal-day">22</div>
+          <div class="cal-day">23</div>
+          <div class="cal-day">24</div>
+          <div class="cal-day">25</div>
+          <div class="cal-day">26</div>
+          <div class="cal-day sunday">27</div>
+          <div class="cal-day">28</div>
+          <div class="cal-day">29</div>
+          <div class="cal-day">30</div>
+          <div class="cal-day">31</div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
         </div>
       </div>
 
       <div class="countdown-wrap">
         <div class="cd-heading">晴れの日まであと</div>
         <div class="cd-row">
-          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">日</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdHrs">00</div><div class="cd-lbl">時間</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">分</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">秒</div></div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-lbl">日</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdHrs">00</div>
+            <div class="cd-lbl">時間</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-lbl">分</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-lbl">秒</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1366,13 +1588,14 @@
       <div class="event-card">
         <span class="event-pill">挙式・披露宴</span>
         <div class="event-time">2026年12月20日（日）11:00〜</div>
-        <div class="event-venue">新婦ご実家（クアンビン省）</div>
+        <div class="event-venue">新婦実家（クアンビン省）</div>
         <div class="event-addr">ベトナム社会主義共和国 クアンビン省</div>
         <div class="btn-row">
           <a href="https://maps.google.com/?q=Quang+Binh+Vietnam" target="_blank" class="btn-pill btn-maps">
             <i class="fa-solid fa-location-dot"></i> 地図を見る
           </a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E3%83%89%E3%83%BB%E3%83%89%E3%83%B3%EF%BC%86%E3%83%95%E3%82%A1%E3%83%A0%E3%83%BB%E3%82%AB%E3%82%A4%E3%83%B3+%E7%B5%90%E5%A9%9A%E6%8A%AB%E9%9C%B2%E5%AE%B4&dates=20261220T040000Z/20261220T070000Z&location=Quang+Binh+Vietnam" target="_blank" class="btn-pill btn-cal">
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E3%83%89%E3%83%BB%E3%83%89%E3%83%B3%EF%BC%86%E3%83%95%E3%82%A1%E3%83%A0%E3%83%BB%E3%82%AB%E3%82%A4%E3%83%B3+%E7%B5%90%E5%A9%9A%E6%8A%AB%E9%9C%B2%E5%AE%B4&dates=20261220T040000Z/20261220T070000Z&location=Quang+Binh+Vietnam"
+            target="_blank" class="btn-pill btn-cal">
             <i class="fa-regular fa-calendar-plus"></i> カレンダーに追加
           </a>
         </div>
@@ -1446,13 +1669,16 @@
           </div>
           <div class="form-group">
             <label>新郎新婦へのお祝いメッセージ</label>
-            <textarea class="form-textarea" id="rsvpMsg" rows="3" placeholder="末永くお幸せに、お二人の門出を心よりお祝い申し上げます..."></textarea>
+            <textarea class="form-textarea" id="rsvpMsg" rows="3"
+              placeholder="末永くお幸せに、お二人の門出を心よりお祝い申し上げます..."></textarea>
           </div>
           <button type="submit" class="btn-submit" id="rsvpSubmitBtn">
             <i class="fa-solid fa-paper-plane"></i>
             <span>出欠を送信する</span>
           </button>
-          <div id="rsvpStatus" style="display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-size:0.9rem;text-align:center;font-weight:600;"></div>
+          <div id="rsvpStatus"
+            style="display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-size:0.9rem;text-align:center;font-weight:600;">
+          </div>
         </form>
       </div>
     </section>
@@ -1477,7 +1703,7 @@
     <footer class="footer-wrap">
       <div class="footer-songhy">囍</div>
       <div class="footer-title">心より感謝申し上げます</div>
-      <p class="footer-sub">クアンビンにて皆様にお会いできますことを、<br>心より楽しみにお待ち申し上げております。</p>
+      <p class="footer-sub">クアンビンにて皆様にお会いできますことを<br>心より楽しみにお待ち申し上げております</p>
     </footer>
   </div>
 
@@ -1497,12 +1723,12 @@
 
   <script>
     /* 1. URLパラメータからのゲスト名設定 */
-    (function(){
+    (function () {
       const p = new URLSearchParams(location.search);
       let name = p.get('to') || p.get('guest') || p.get('name');
       const prefix = p.get('prefix');
       const plus = p.get('plus');
-      let finalName = 'ご来賓の皆様';
+      let finalName = '大切な皆様へ';
       if (name) {
         name = name.trim();
         finalName = prefix ? `${prefix} ${name} 様` : `${name} 様`;
@@ -1525,7 +1751,7 @@
     let playing = false;
     const CHORUS = 64;
 
-    function startMusic(){
+    function startMusic() {
       if (bgm.currentTime < 5) bgm.currentTime = CHORUS;
       bgm.play().then(() => {
         playing = true;
@@ -1533,7 +1759,7 @@
         musicTxt.textContent = 'BGM: 再生中';
       }).catch(() => { musicTxt.textContent = 'BGM: タップで再生'; });
     }
-    function toggleMusic(){
+    function toggleMusic() {
       if (playing) {
         bgm.pause(); playing = false;
         disc.classList.remove('playing');
@@ -1548,7 +1774,7 @@
     }
     musicBtn.addEventListener('click', toggleMusic);
 
-    function openEnvelope(){
+    function openEnvelope() {
       if (overlay.classList.contains('opening')) return;
       overlay.classList.add('opening');
       startMusic();
@@ -1559,16 +1785,16 @@
 
     /* 3. カウントダウン */
     const target = new Date('2026-12-20T11:00:00').getTime();
-    function tick(){
+    function tick() {
       const diff = target - Date.now();
       if (diff <= 0) {
-        ['cdDays','cdHrs','cdMins','cdSecs'].forEach(id => document.getElementById(id).textContent = '00');
+        ['cdDays', 'cdHrs', 'cdMins', 'cdSecs'].forEach(id => document.getElementById(id).textContent = '00');
         return;
       }
       const d = Math.floor(diff / 864e5),
-            h = Math.floor(diff % 864e5 / 36e5),
-            m = Math.floor(diff % 36e5 / 6e4),
-            s = Math.floor(diff % 6e4 / 1e3);
+        h = Math.floor(diff % 864e5 / 36e5),
+        m = Math.floor(diff % 36e5 / 6e4),
+        s = Math.floor(diff % 6e4 / 1e3);
       const pad = n => n < 10 ? '0' + n : n;
       document.getElementById('cdDays').textContent = pad(d);
       document.getElementById('cdHrs').textContent = pad(h);
@@ -1578,31 +1804,31 @@
     setInterval(tick, 1000); tick();
 
     /* 4. ライトボックス */
-    function openLightbox(src){
+    function openLightbox(src) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightbox').classList.add('active');
     }
-    function closeLightbox(){
+    function closeLightbox() {
       document.getElementById('lightbox').classList.remove('active');
     }
 
     /* 5. RSVP & お祝いメッセージ（Google Sheets連携） */
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEWTWsOhyNyqHsrs26_FsxMdsKnU0weILjzCfJMLcYiXR4VbmXU51IuJzPqL-QXVnFmA/exec';
 
-    function escapeHtml(str){
+    function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
     }
 
-    function renderWishCard(name, date, msg){
+    function renderWishCard(name, date, msg) {
       const card = document.createElement('div');
       card.className = 'wish-card';
       card.innerHTML = `<div class="wish-author"><span>${escapeHtml(name)}</span><span class="wish-date">${escapeHtml(date)}</span></div><div class="wish-text">${escapeHtml(msg)}</div>`;
       return card;
     }
 
-    async function loadWishes(){
+    async function loadWishes() {
       if (!GOOGLE_SCRIPT_URL) return;
       const board = document.getElementById('wishesBoard');
       try {
@@ -1620,7 +1846,7 @@
     }
     loadWishes();
 
-    function showRsvpStatus(text, isSuccess){
+    function showRsvpStatus(text, isSuccess) {
       const box = document.getElementById('rsvpStatus');
       box.style.display = 'block';
       box.style.background = isSuccess ? '#edf7ed' : '#fdecea';
@@ -1629,7 +1855,7 @@
       box.textContent = text;
     }
 
-    async function handleRsvp(e){
+    async function handleRsvp(e) {
       e.preventDefault();
       const name = document.getElementById('rsvpName').value.trim();
       const att = document.querySelector('input[name="att"]:checked').value;
@@ -1693,8 +1919,8 @@
     ];
 
     class Petal {
-      constructor(){ this.reset(); }
-      reset(){
+      constructor() { this.reset(); }
+      reset() {
         this.x = Math.random() * W;
         this.y = -20;
         this.size = Math.random() * 7 + 4;
@@ -1705,13 +1931,13 @@
         this.alpha = Math.random() * 0.35 + 0.25;
         this.color = petalColors[Math.floor(Math.random() * petalColors.length)].replace('A', this.alpha);
       }
-      update(){
+      update() {
         this.y += this.vy;
         this.x += this.vx + Math.sin(this.y * 0.015) * 0.45;
         this.angle += this.rot;
         if (this.y > H + 20 || this.x < -20 || this.x > W + 20) this.reset();
       }
-      draw(){
+      draw() {
         ctx.save();
         ctx.translate(this.x, this.y);
         ctx.rotate(this.angle * Math.PI / 180);
@@ -1729,7 +1955,7 @@
       p.y = Math.random() * H;
       petals.push(p);
     }
-    function animPetals(){
+    function animPetals() {
       ctx.clearRect(0, 0, W, H);
       petals.forEach(p => { p.update(); p.draw(); });
       requestAnimationFrame(animPetals);
@@ -1737,4 +1963,5 @@
     animPetals();
   </script>
 </body>
+
 </html>
