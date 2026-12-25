@@ -92,19 +92,16 @@
     }
 
     /* ============================================================
-       1. MÀN HÌNH MỞ THIỆP ĐỎ SON — CON DẤU SONG HỶ (囍)
+       1. MÀN HÌNH MỞ THIỆP 2 CÁNH ĐỎ SON — SONG HỶ (囍) TRUYỀN THỐNG
        ============================================================ */
     .envelope-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #520c14 0%, #240408 100%);
       z-index: 9999;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
-      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s;
+      background: rgba(24, 3, 6, 0.45);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     .envelope-overlay.unsealed {
       opacity: 0;
@@ -112,167 +109,195 @@
       pointer-events: none;
     }
 
-    .env-top-wish {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 24px;
-      opacity: 0.92;
-      text-align: center;
-    }
-
-    .envelope-3d {
-      width: 325px;
-      height: 225px;
-      background: linear-gradient(145deg, #981b27, #6d0e17);
-      border-radius: 12px;
+    .gate-stage {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
       position: relative;
-      perspective: 1000px;
-      box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.72),
-        0 0 0 1.5px rgba(227, 190, 104, 0.45);
+      perspective: 1400px;
+      overflow: hidden;
       cursor: pointer;
-      animation: floatEnv 3.5s ease-in-out infinite;
-    }
-    @keyframes floatEnv {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-9px); }
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.75);
     }
 
-    .envelope-flap {
+    .gate-door {
       position: absolute;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: 112px;
-      background: linear-gradient(180deg, #a71e2b, #7d121c);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top;
-      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 4;
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
+      width: 50%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(227, 190, 104, 0.12), transparent 65%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 10px),
+        linear-gradient(165deg, #981824 0%, #740e18 55%, #4d070e 100%);
+      transition: transform 1.25s cubic-bezier(0.65, 0, 0.25, 1), opacity 1.1s ease;
+      backface-visibility: hidden;
+      z-index: 2;
     }
-    .envelope-3d.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
+    .gate-door.left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1px solid rgba(227, 190, 104, 0.6);
+      box-shadow: inset -12px 0 30px rgba(0, 0, 0, 0.28);
+    }
+    .gate-door.right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1px solid rgba(227, 190, 104, 0.6);
+      box-shadow: inset 12px 0 30px rgba(0, 0, 0, 0.28);
     }
 
-    .envelope-pocket {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(160deg, #7f121d, #560a12);
-      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
-      z-index: 3;
-      border-radius: 12px;
-    }
-    /* Đường viền vàng tinh tế quanh mép phong bì */
-    .envelope-pocket::after {
+    /* Khung chỉ vàng kép trên mỗi cánh cửa */
+    .gate-door::before {
       content: '';
       position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(227, 190, 104, 0.28);
-      border-radius: 8px;
+      top: 16px;
+      bottom: 16px;
+      border: 1.5px solid rgba(227, 190, 104, 0.55);
+      pointer-events: none;
+    }
+    .gate-door.left::before {
+      left: 14px;
+      right: 6px;
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+    }
+    .gate-door.right::before {
+      left: 6px;
+      right: 14px;
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .envelope-overlay.opening .gate-door.left {
+      transform: rotateY(-108deg);
+    }
+    .envelope-overlay.opening .gate-door.right {
+      transform: rotateY(108deg);
+    }
+
+    /* Nội dung chính giữa trên 2 cánh cửa */
+    .gate-centerpiece {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+    }
+    .envelope-overlay.opening .gate-centerpiece {
+      opacity: 0;
+      transform: scale(1.14);
       pointer-events: none;
     }
 
-    .envelope-letter {
-      position: absolute;
-      bottom: 10px;
-      left: 16px;
-      right: 16px;
-      height: 192px;
-      background: linear-gradient(180deg, #fffdf8 0%, #f9f0e2 100%);
-      border-radius: 8px;
-      padding: 16px;
-      text-align: center;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
-      z-index: 2;
-      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .gate-kicker {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
     }
-    .envelope-3d.open .envelope-letter {
-      transform: translateY(-92px);
+    .gate-ceremony {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #fff6e6;
+      margin-bottom: 4px;
+    }
+    .gate-couple {
+      font-family: var(--font-script);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+      line-height: 1.15;
+      margin-bottom: 24px;
     }
 
-    .letter-songhy {
-      font-size: 1.5rem;
-      color: var(--crimson);
-      line-height: 1;
-      margin-bottom: 2px;
+    /* Con dấu Song Hỷ tròn xoay hào quang */
+    .wax-seal-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
     }
-    .letter-title {
-      font-family: var(--font-display);
-      font-size: 0.92rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold-deep);
+    .wax-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(227, 190, 104, 0.72);
+      animation: slowSpin 16s linear infinite;
+    }
+    @keyframes slowSpin {
+      100% { transform: rotate(360deg); }
+    }
+    .wax-seal {
+      width: 88px;
+      height: 88px;
+      background: radial-gradient(circle at 32% 32%, #f7dc88, #c79538 62%, #855c14 100%);
+      border-radius: 50%;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        0 0 25px rgba(227, 190, 104, 0.4),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5a0b13;
+      font-size: 2.45rem;
       font-weight: 700;
+      border: 2px solid #fff3cc;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+    .wax-seal:hover {
+      transform: scale(1.12);
+    }
+
+    /* Bảng tên khách mời trên thiệp */
+    .gate-guest-plaque {
+      background: linear-gradient(180deg, rgba(255, 251, 243, 0.96), rgba(249, 238, 220, 0.96));
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 24px;
+      min-width: 245px;
+      max-width: 90%;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
     }
     .letter-guest-label {
       font-family: var(--font-serif);
       font-style: italic;
       font-size: 0.92rem;
       color: var(--text-muted);
-      margin-top: 8px;
     }
     .letter-guest-name {
       font-family: var(--font-script);
-      font-size: 1.95rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--crimson);
+      line-height: 1.2;
       margin-top: 2px;
-      line-height: 1.15;
-    }
-
-    .wax-seal {
-      position: absolute;
-      top: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 64px;
-      height: 64px;
-      background: radial-gradient(circle at 32% 32%, #f1d47b, #c29238 62%, #855e16 100%);
-      border-radius: 50%;
-      box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.6),
-        inset 0 2px 5px rgba(255, 255, 255, 0.55),
-        0 0 0 3px rgba(139, 24, 34, 0.4);
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #540b12;
-      font-size: 1.75rem;
-      font-weight: 700;
-      border: 1.5px solid rgba(255, 244, 204, 0.7);
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .wax-seal:hover {
-      transform: translateX(-50%) scale(1.1);
-      box-shadow: 0 8px 28px rgba(227, 190, 104, 0.65);
-    }
-    .envelope-3d.open .wax-seal {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.6);
-      pointer-events: none;
     }
 
     .seal-guide-text {
-      color: rgba(255, 246, 230, 0.92);
+      color: rgba(255, 246, 230, 0.94);
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.05rem;
-      margin-top: 32px;
+      font-size: 1.04rem;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1149,28 +1174,33 @@
   </audio>
 
   <!-- ============================================================
-       1. MÀN HÌNH MỞ THIỆP HỒNG BÁO HỶ (CON DẤU SONG HỶ)
+       1. MÀN HÌNH MỞ THIỆP 2 CÁNH ĐỎ SON — SONG HỶ (囍) TRUYỀN THỐNG
        ============================================================ -->
   <div class="envelope-overlay" id="envOverlay">
-    <div class="env-top-wish">Trân Trọng Kính Báo Tin Vui</div>
+    <div class="gate-stage" id="env3D" title="Chạm để mở thiệp">
+      <div class="gate-door left"></div>
+      <div class="gate-door right"></div>
 
-    <div class="envelope-3d" id="env3D" title="Chạm để mở thiệp">
-      <div class="envelope-flap"></div>
-      <div class="wax-seal" id="waxSeal" aria-label="Song Hỷ">囍</div>
+      <div class="gate-centerpiece">
+        <div class="gate-kicker">Trân Trọng Kính Báo Tin Vui</div>
+        <div class="gate-ceremony">Thiệp Báo Hỷ • Lễ Vu Quy</div>
+        <div class="gate-couple">Đỗ Đông &amp; Phạm Khánh</div>
 
-      <div class="envelope-letter">
-        <div class="letter-songhy">囍</div>
-        <div class="letter-title">Thiệp Báo Hỷ • Lễ Vu Quy</div>
-        <div class="letter-guest-label">Trân trọng kính mời</div>
-        <div class="letter-guest-name" id="envGuestName">Quý Khách</div>
+        <div class="wax-seal-wrap">
+          <div class="wax-halo"></div>
+          <div class="wax-seal" id="waxSeal" aria-label="Song Hỷ">囍</div>
+        </div>
+
+        <div class="gate-guest-plaque">
+          <div class="letter-guest-label">Trân trọng kính mời</div>
+          <div class="letter-guest-name" id="envGuestName">Quý Khách</div>
+        </div>
+
+        <div class="seal-guide-text">
+          <i class="fa-solid fa-hand-pointer"></i>
+          <span>Chạm vào chữ Song Hỷ để mở thiệp</span>
+        </div>
       </div>
-
-      <div class="envelope-pocket"></div>
-    </div>
-
-    <div class="seal-guide-text">
-      <i class="fa-solid fa-hand-pointer"></i>
-      <span>Chạm vào con dấu Song Hỷ để mở thiệp</span>
     </div>
   </div>
 
@@ -1576,9 +1606,10 @@
     musicBtn.addEventListener('click', toggleMusic);
 
     function openEnvelope(){
-      env3D.classList.add('open');
+      if (overlay.classList.contains('opening')) return;
+      overlay.classList.add('opening');
       startMusic();
-      setTimeout(() => { overlay.classList.add('unsealed'); }, 950);
+      setTimeout(() => { overlay.classList.add('unsealed'); }, 1250);
     }
     waxSeal.addEventListener('click', e => { e.stopPropagation(); openEnvelope(); });
     env3D.addEventListener('click', openEnvelope);
